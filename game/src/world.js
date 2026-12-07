@@ -8,13 +8,24 @@ const HOTSPOTS = [
   { id: 'chest', label: "Bahar's chest — locked" },
   { id: 'jetty', label: 'The jetty' },
   { id: 'glint', label: 'Something glints...' },
+  { id: 'glintA', label: 'Something glints by the tower...' },
+  { id: 'glintB', label: 'Something glints by the rocks...' },
 ];
 // The glint only exists once the lens is clean and the lamp's beam is sweeping.
 function glintVisible(state) {
   return state.flags.lensClean && state.beam.on && !state.flags.pageFound;
 }
+// Optional beam glints: the beam's best idea, exercised more than twice.
+function glintAVisible(state) {
+  return state.flags.lensClean && state.beam.on && !state.flags.buttonFound;
+}
+function glintBVisible(state) {
+  return state.flags.lensClean && state.beam.on && !state.flags.bottleFound;
+}
 function hotspotVisible(state, id) {
   if (id === 'glint') return glintVisible(state);
+  if (id === 'glintA') return glintAVisible(state);
+  if (id === 'glintB') return glintBVisible(state);
   return true;
 }
 function hotspotAt(state, x, y) {
@@ -42,9 +53,11 @@ function actOn(state, hotspotId, itemId) {
   const f = state.flags;
   const say = (text) => { state.say = text; state.sayUntil = state.elapsed + 4; };
   if (hotspotId === 'bahar') {
-    // Only the torn page is a "show" action; any other selected item is set
-    // aside and the conversation opens — talking is always available.
+    // Only the torn page, the button and the bottle are "show" actions; any
+    // other selected item is set aside and the conversation opens.
     if (itemId === 'page') { showPageToBahar(state); return; }
+    if (itemId === 'button') { showButtonToBahar(state); return; }
+    if (itemId === 'bottle') { showBottleToBahar(state); return; }
     state.selectedItem = null;
     openBaharDialogue(state);
     return;
@@ -82,6 +95,24 @@ function actOn(state, hotspotId, itemId) {
     addItem(state, { id: 'page', name: 'Torn Page', desc: 'A page from the ship’s log.' });
     noteStep(state, 'Found the torn page under the jetty');
     say('A torn page, wedged under the boards. The writing is careful, loved.');
+    playPickup();
+    return;
+  }
+  if (hotspotId === 'glintA') {
+    if (f.buttonFound) return;
+    setFlag(state, 'buttonFound');
+    addItem(state, { id: 'button', name: 'Brass Button', desc: 'A keeper’s uniform button.' });
+    noteStep(state, 'Found a brass button in the grass by the tower');
+    say('A brass button, green with age. A keeper’s uniform button — Bahar’s, from long ago.');
+    playPickup();
+    return;
+  }
+  if (hotspotId === 'glintB') {
+    if (f.bottleFound) return;
+    setFlag(state, 'bottleFound');
+    addItem(state, { id: 'bottle', name: 'Message Bottle', desc: 'A bottle with a note inside.' });
+    noteStep(state, 'Found a message in a bottle by the rocks');
+    say('A bottle, wedged between the rocks. Something is rolled up inside it.');
     playPickup();
     return;
   }
@@ -139,6 +170,26 @@ function showPageToBahar(state) {
   state.dialogue = {
     speaker: 'Pak Bahar',
     text: 'That is her hand. My wife wrote the ship’s log the year she sailed... You found what the sea kept. Take the key, Nak. The chest holds a spare wick — I always kept one.',
+    options: [{ label: 'Thank you, Pak.', run: (s) => { s.dialogue = null; } }],
+  };
+  playChime();
+}
+function showButtonToBahar(state) {
+  setFlag(state, 'buttonShown');
+  noteStep(state, 'Showed Bahar the brass button — he remembered his first year');
+  state.dialogue = {
+    speaker: 'Pak Bahar',
+    text: 'My button. I lost it my first year as keeper, running the lamp in a storm — I was nineteen and terrified of the dark. You have sharp eyes, Nak. The beam shows you what it showed me.',
+    options: [{ label: 'Thank you, Pak.', run: (s) => { s.dialogue = null; } }],
+  };
+  playChime();
+}
+function showBottleToBahar(state) {
+  setFlag(state, 'bottleShown');
+  noteStep(state, 'Showed Bahar the message in a bottle — he read it twice');
+  state.dialogue = {
+    speaker: 'Pak Bahar',
+    text: 'A sailor’s note, thrown overboard years ago: "Tell my mother the sea is kind tonight." He never knew if it arrived. It arrived, Nak. You brought it home. Keep the bottle — the sea gives back what it is given.',
     options: [{ label: 'Thank you, Pak.', run: (s) => { s.dialogue = null; } }],
   };
   playChime();

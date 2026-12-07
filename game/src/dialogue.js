@@ -24,6 +24,8 @@ function openBaharDialogue(state) {
     { label: 'Your knee — what happened?', run: (s) => baharKnee(s) },
   ];
   if (f.pageFound && !f.pageShown) options.push({ label: 'Show him the torn page.', run: (s) => showPageToBahar(s) });
+  if (f.buttonFound && !f.buttonShown) options.push({ label: 'Show the brass button.', run: (s) => showButtonToBahar(s) });
+  if (f.bottleFound && !f.bottleShown) options.push({ label: 'Show the message in a bottle.', run: (s) => showBottleToBahar(s) });
   options.push({ label: 'Goodbye for now.', run: (s) => { s.dialogue = null; } });
   state.dialogue = {
     speaker: 'Pak Bahar',

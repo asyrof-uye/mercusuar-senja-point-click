@@ -1,18 +1,22 @@
 {
   "shots": {
-    "1-play.jpg": 68474,
-    "2-start.jpg": 56291,
-    "3-beam.jpg": 60682,
-    "4-end.jpg": 71766
+    "1-play.jpg": 68729,
+    "2-start.jpg": 56532,
+    "3-beam.jpg": 61319,
+    "4-end.jpg": 72220
   },
   "playthrough": {
     "won": true,
-    "steps": 8,
+    "steps": 12,
     "log": [
       "Filled the oil can at the drum",
       "Cleaned the great lens — the lamp coughed awake",
+      "Found a brass button in the grass by the tower",
+      "Found a message in a bottle by the rocks",
       "Found the torn page under the jetty",
       "Showed Bahar the torn page — he gave you the brass key",
+      "Showed Bahar the brass button — he remembered his first year",
+      "Showed Bahar the message in a bottle — he read it twice",
       "Opened the sea chest — found a new wick",
       "Fitted the new wick in the lamp",
       "Poured oil into the lamp",

@@ -90,6 +90,14 @@ function drawRocks(c) {
   c.beginPath();
   c.moveTo(60, 560); c.lineTo(110, 512); c.lineTo(170, 530); c.lineTo(210, 560);
   c.closePath(); c.fill();
+  // Foam licks at the base of each rock.
+  c.strokeStyle = 'rgba(210,235,255,0.55)';
+  c.lineWidth = 2;
+  for (const x of [95, 130, 1010, 1070, 1115]) {
+    c.beginPath();
+    c.arc(x, 558, 8 + (x % 7), Math.PI, Math.PI * 2);
+    c.stroke();
+  }
 }
 function drawJetty(c, state, t) {
   const P = CFG.palette;
@@ -112,6 +120,26 @@ function drawJetty(c, state, t) {
     c.lineTo(gx, gy + 12); c.lineTo(gx - 4, gy + 4); c.lineTo(gx - 12, gy); c.lineTo(gx - 4, gy - 4);
     c.closePath(); c.fill();
     c.restore();
+  }
+}
+function drawOptionalGlints(c, state, t) {
+  const tw = 0.6 + 0.4 * Math.sin(t * 5);
+  const star = (gx, gy, alpha) => {
+    c.save();
+    c.globalAlpha = alpha;
+    c.fillStyle = '#fff3b0';
+    c.beginPath();
+    c.moveTo(gx, gy - 12); c.lineTo(gx + 4, gy - 4); c.lineTo(gx + 12, gy); c.lineTo(gx + 4, gy + 4);
+    c.lineTo(gx, gy + 12); c.lineTo(gx - 4, gy + 4); c.lineTo(gx - 12, gy); c.lineTo(gx - 4, gy - 4);
+    c.closePath(); c.fill();
+    c.restore();
+  };
+  // The beam's optional glints: they twinkle when the beam points at them.
+  if (state.flags.lensClean && state.beam.on && !state.flags.buttonFound) {
+    star(882, 552, state.beam.overA ? 0.85 * tw : 0.18);
+  }
+  if (state.flags.lensClean && state.beam.on && !state.flags.bottleFound) {
+    star(1022, 532, state.beam.overB ? 0.85 * tw : 0.18);
   }
 }
 function drawCottage(c, state) {
@@ -201,6 +229,16 @@ function drawBeam(c, state) {
   c.lineTo(ox + Math.cos(ang - w) * len, oy + Math.sin(ang - w) * len);
   c.lineTo(ox + Math.cos(ang + w) * len, oy + Math.sin(ang + w) * len);
   c.closePath(); c.fill();
+  // Dust motes drift inside the beam.
+  for (let i = 0; i < 10; i++) {
+    const tt = (i * 0.13 + state.elapsed * 0.03) % 1;
+    const along = 120 + tt * (len - 160);
+    const side = Math.sin(i * 7.3 + state.elapsed * 0.8) * 26 * tt;
+    const mx = ox + Math.cos(ang) * along - Math.sin(ang) * side;
+    const my = oy + Math.sin(ang) * along + Math.cos(ang) * side;
+    c.fillStyle = 'rgba(255,230,160,' + (0.5 * (1 - tt)).toFixed(2) + ')';
+    c.beginPath(); c.arc(mx, my, 2.2, 0, Math.PI * 2); c.fill();
+  }
   c.fillStyle = `rgba(255,233,168,${state.beam.bright ? 0.9 : 0.5})`;
   c.beginPath(); c.arc(ox, oy, 14, 0, Math.PI * 2); c.fill();
 }
@@ -299,6 +337,20 @@ function drawItemIcon(c, id, x, y) {
     roundRect(c, -10, -13, 20, 26, 2); c.fill();
     c.strokeStyle = '#5a4a3a'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(-6, -6); c.lineTo(6, -6); c.moveTo(-6, 0); c.lineTo(6, 0); c.moveTo(-6, 6); c.lineTo(2, 6); c.stroke();
+  } else if (id === 'button') {
+    c.fillStyle = '#d9a441';
+    c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#8a6a20';
+    for (const [dx, dy] of [[-3, -2], [3, -2], [-3, 3], [3, 3]]) {
+      c.beginPath(); c.arc(dx, dy, 1.5, 0, Math.PI * 2); c.fill();
+    }
+  } else if (id === 'bottle') {
+    c.fillStyle = '#7ab8a0';
+    roundRect(c, -7, -12, 14, 24, 5); c.fill();
+    c.fillStyle = '#5a8a78';
+    c.fillRect(-3, -17, 6, 6);
+    c.fillStyle = '#f7ead0';
+    c.fillRect(-5, -4, 10, 8);
   }
   c.restore();
 }
@@ -465,9 +517,14 @@ function drawWin(c, state) {
   c.font = '18px Georgia, serif';
   c.fillText('The beam swept out — and KM Senja Abadi turned away.', 480, 240);
   c.fillText('Dawn breaks over the coast. The keeper is already asleep.', 480, 267);
-  c.font = '15px Georgia, serif';
+  // The ledger fits 8 lines at full size, or all 12 (with optional finds) tighter.
+  const n = state.log.length;
+  const lh = n > 8 ? 15 : 20;
+  const fy = n > 8 ? 13 : 15;
+  const ly = n > 8 ? 300 : 305;
+  c.font = fy + 'px Georgia, serif';
   c.fillStyle = 'rgba(247,234,208,0.8)';
-  state.log.slice(0, 8).forEach((ln, i) => c.fillText('✓ ' + ln, 480, 305 + i * 20));
+  state.log.slice(0, 12).forEach((ln, i) => c.fillText('✓ ' + ln, 480, ly + i * lh));
   c.fillStyle = '#ffcf5e';
   c.font = 'bold 18px Georgia, serif';
   c.fillText('Time: ' + Math.round(state.elapsed) + 's  ·  Steps: ' + state.log.length, 480, 478);
@@ -503,6 +560,7 @@ function draw(c, state, t) {
   drawSea(c, state, t);
   drawRocks(c);
   drawJetty(c, state, t);
+  drawOptionalGlints(c, state, t);
   drawCottage(c, state);
   drawDrum(c);
   drawChest(c, state);

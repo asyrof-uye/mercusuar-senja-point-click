@@ -33,6 +33,8 @@ CFG.hotspots = {
   chest: { x: 228, y: 500, w: 78, h: 60, label: "Bahar's chest — locked" },
   jetty: { x: 1052, y: 516, w: 200, h: 84, label: 'The jetty' },
   glint: { x: 1104, y: 528, w: 44, h: 40, label: 'Something glints...' },
+  glintA: { x: 860, y: 532, w: 44, h: 40, label: 'Something glints by the tower...' },
+  glintB: { x: 1000, y: 512, w: 44, h: 40, label: 'Something glints by the rocks...' },
 };
 CFG.nara = { startX: 200, startY: 560 };
 CFG.bahar = { x: 360, y: 560 };

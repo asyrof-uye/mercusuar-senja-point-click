@@ -26,6 +26,9 @@ function update(dt) {
     state.beam.angle = 0.9 + Math.sin((state.elapsed * Math.PI * 2) / CFG.beam.sweepSeconds) * 1.1;
     // The beam catches the jetty when it points down-right at it.
     state.beam.overJetty = state.beam.angle > 0.9 && state.beam.angle < 1.4;
+    // The optional glints twinkle when the beam points at them.
+    state.beam.overA = state.beam.angle > 1.5 && state.beam.angle < 1.9;
+    state.beam.overB = state.beam.angle > 1.2 && state.beam.angle < 1.6;
   } else {
     state.beam.overJetty = false;
   }

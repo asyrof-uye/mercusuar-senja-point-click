@@ -102,6 +102,12 @@ async function main() {
   await waitFlag('lensClean', 20000);
   console.log('play: lens clean, beam on');
   await sleep(1500);
+  await click(882, 552); // optional glint: brass button by the tower
+  await waitFlag('buttonFound');
+  console.log('play: button found');
+  await click(1022, 532); // optional glint: message in a bottle by the rocks
+  await waitFlag('bottleFound');
+  console.log('play: bottle found');
   await click(1126, 548); // the glint under the jetty
   await waitFlag('pageFound');
   console.log('play: page found');
@@ -114,6 +120,22 @@ async function main() {
   await clickOption('Show him the torn page.');
   await waitFlag('hasKey');
   console.log('play: key from Bahar');
+  await waitDialogue(true);
+  await clickOption('Thank you, Pak.');
+  await waitDialogue(false);
+  await click(360, 480); // Bahar again — show the brass button
+  await waitDialogue(true);
+  await clickOption('Show the brass button.');
+  await waitFlag('buttonShown');
+  console.log('play: button shown');
+  await waitDialogue(true);
+  await clickOption('Thank you, Pak.');
+  await waitDialogue(false);
+  await click(360, 480); // Bahar again — show the message in a bottle
+  await waitDialogue(true);
+  await clickOption('Show the message in a bottle.');
+  await waitFlag('bottleShown');
+  console.log('play: bottle shown');
   await waitDialogue(true);
   await clickOption('Thank you, Pak.');
   await waitDialogue(false);
@@ -135,7 +157,7 @@ async function main() {
   server.close();
   results.consoleErrors = errors.length;
   results.errors = errors;
-  const ok = errors.length === 0 && results.playthrough.won && results.playthrough.steps === 8
+  const ok = errors.length === 0 && results.playthrough.won && results.playthrough.steps === 12
     && Object.values(results.shots).every((b) => b <= 262144);
   console.log(ok ? 'VERIFY: PASS' : 'VERIFY: FAIL');
   writeFileSync(join(ROOT, 'tools', 'verify-result.json'), JSON.stringify(results, null, 2));
