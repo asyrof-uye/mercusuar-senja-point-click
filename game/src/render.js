@@ -191,7 +191,7 @@ function drawBeam(c, state) {
   const ang = state.beam.angle;
   const len = CFG.beam.length;
   const w = CFG.beam.halfWidth;
-  const alpha = state.beam.bright ? 0.5 : 0.22;
+  const alpha = state.beam.bright ? 0.5 : 0.3;
   const g = c.createLinearGradient(ox, oy, ox + Math.cos(ang) * len, oy + Math.sin(ang) * len);
   g.addColorStop(0, `rgba(255,217,122,${alpha})`);
   g.addColorStop(1, 'rgba(255,217,122,0)');
@@ -382,10 +382,10 @@ function drawDialogue(c, state) {
   c.fillText(d.speaker, box.x + 20, box.y + 26);
   c.fillStyle = P.cream;
   c.font = '17px Georgia, serif';
-  const lines = wrapText(c, d.text, box.w - 40);
-  lines.slice(0, 3).forEach((ln, i) => c.fillText(ln, box.x + 20, box.y + 56 + i * 24));
+  const lines = dialogueTextLines(state);
+  lines.forEach((ln, i) => c.fillText(ln, box.x + 20, box.y + 56 + i * 24));
   const btnH = 34, gap = 8;
-  const startY = box.y + box.h - 12 - d.options.length * (btnH + gap);
+  const startY = dialogueOptionsTop(state);
   d.options.forEach((opt, i) => {
     const by = startY + i * (btnH + gap);
     c.fillStyle = 'rgba(255,207,94,0.14)';
@@ -453,31 +453,31 @@ function drawWin(c, state) {
   c.fillStyle = 'rgba(16,12,26,0.45)';
   c.fillRect(0, 0, 1280, 720);
   c.fillStyle = 'rgba(20,16,28,0.92)';
-  roundRect(c, 340, 150, 600, 380, 16); c.fill();
+  roundRect(c, 180, 140, 600, 440, 16); c.fill();
   c.strokeStyle = '#ffcf5e';
   c.lineWidth = 2;
-  roundRect(c, 340, 150, 600, 380, 16); c.stroke();
+  roundRect(c, 180, 140, 600, 440, 16); c.stroke();
   c.fillStyle = '#ffcf5e';
   c.font = 'bold 40px Georgia, serif';
   c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText('The Last Light', 640, 200);
+  c.fillText('The Last Light', 480, 195);
   c.fillStyle = '#f7ead0';
   c.font = '18px Georgia, serif';
-  c.fillText('The beam swept out — and KM Senja Abadi turned away.', 640, 245);
-  c.fillText('Dawn breaks over the coast. The keeper is already asleep.', 640, 272);
+  c.fillText('The beam swept out — and KM Senja Abadi turned away.', 480, 240);
+  c.fillText('Dawn breaks over the coast. The keeper is already asleep.', 480, 267);
   c.font = '15px Georgia, serif';
   c.fillStyle = 'rgba(247,234,208,0.8)';
-  state.log.slice(0, 6).forEach((ln, i) => c.fillText('✓ ' + ln, 640, 315 + i * 24));
+  state.log.slice(0, 8).forEach((ln, i) => c.fillText('✓ ' + ln, 480, 305 + i * 20));
   c.fillStyle = '#ffcf5e';
   c.font = 'bold 18px Georgia, serif';
-  c.fillText('Time: ' + Math.round(state.elapsed) + 's  ·  Steps: ' + state.log.length, 640, 470);
+  c.fillText('Time: ' + Math.round(state.elapsed) + 's  ·  Steps: ' + state.log.length, 480, 478);
   c.fillStyle = 'rgba(255,207,94,0.2)';
-  roundRect(c, 540, 520, 200, 50, 10); c.fill();
+  roundRect(c, 380, 505, 200, 50, 10); c.fill();
   c.strokeStyle = '#ffcf5e';
-  roundRect(c, 540, 520, 200, 50, 10); c.stroke();
+  roundRect(c, 380, 505, 200, 50, 10); c.stroke();
   c.fillStyle = '#f7ead0';
   c.font = 'bold 18px Georgia, serif';
-  c.fillText('Play again', 640, 546);
+  c.fillText('Play again', 480, 531);
   c.textAlign = 'left';
 }
 function drawLose(c, state) {
@@ -490,12 +490,12 @@ function drawLose(c, state) {
   c.font = '19px Georgia, serif';
   c.fillText(state.memory.attempts > 0 ? 'Bahar shakes his head. "Lagi, Nak? The sea does not wait."' : 'The lamp stayed dark, and the sea took its price.', 640, 330);
   c.fillStyle = 'rgba(255,207,94,0.2)';
-  roundRect(c, 540, 520, 200, 50, 10); c.fill();
+  roundRect(c, 380, 505, 200, 50, 10); c.fill();
   c.strokeStyle = '#ffcf5e';
-  roundRect(c, 540, 520, 200, 50, 10); c.stroke();
+  roundRect(c, 380, 505, 200, 50, 10); c.stroke();
   c.fillStyle = '#f7ead0';
   c.font = 'bold 18px Georgia, serif';
-  c.fillText('Try again', 640, 546);
+  c.fillText('Try again', 480, 531);
   c.textAlign = 'left';
 }
 function draw(c, state, t) {

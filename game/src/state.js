@@ -19,7 +19,7 @@ function createGameState() {
     dialogue: null, // { speaker, text, options: [{label, run}] }
     say: null, // one-line narration from Nara ("The can is full.")
     sayUntil: 0,
-    nara: { x: 640, y: 560, path: [], moving: false, facing: 1, pendingAction: null },
+    nara: { x: 200, y: 560, path: [], moving: false, facing: 1, pendingAction: null },
     beam: { angle: -Math.PI / 2, on: false, bright: false, overJetty: false },
     memory: { kneeAsks: 0, attempts: 0, greeted: false, pageShown: false },
     hover: null, // hotspot id under the cursor

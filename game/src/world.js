@@ -42,8 +42,10 @@ function actOn(state, hotspotId, itemId) {
   const f = state.flags;
   const say = (text) => { state.say = text; state.sayUntil = state.elapsed + 4; };
   if (hotspotId === 'bahar') {
+    // Only the torn page is a "show" action; any other selected item is set
+    // aside and the conversation opens — talking is always available.
     if (itemId === 'page') { showPageToBahar(state); return; }
-    if (itemId) { say('Bahar has no use for that.'); return; }
+    state.selectedItem = null;
     openBaharDialogue(state);
     return;
   }

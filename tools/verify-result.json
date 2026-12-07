@@ -1,0 +1,24 @@
+{
+  "shots": {
+    "1-play.jpg": 68474,
+    "2-start.jpg": 56291,
+    "3-beam.jpg": 60682,
+    "4-end.jpg": 71766
+  },
+  "playthrough": {
+    "won": true,
+    "steps": 8,
+    "log": [
+      "Filled the oil can at the drum",
+      "Cleaned the great lens — the lamp coughed awake",
+      "Found the torn page under the jetty",
+      "Showed Bahar the torn page — he gave you the brass key",
+      "Opened the sea chest — found a new wick",
+      "Fitted the new wick in the lamp",
+      "Poured oil into the lamp",
+      "Lit the lamp — the beam swept out and the ship turned away"
+    ]
+  },
+  "consoleErrors": 0,
+  "errors": []
+}

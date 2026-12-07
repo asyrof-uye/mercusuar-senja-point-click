@@ -33,8 +33,8 @@ function inventoryAt(x, y, state) {
 function handleClick(state, x, y) {
   if (state.phase === 'title') { state.phase = 'play'; playClick(); return; }
   if (state.phase === 'win' || state.phase === 'lose') {
-    // The overlay button lives at x 540..740, y 520..570 (see render.js).
-    if (x >= 540 && x <= 740 && y >= 520 && y <= 570) {
+    // The overlay button lives at x 380..580, y 505..555 (see render.js).
+    if (x >= 380 && x <= 580 && y >= 505 && y <= 555) {
       Object.assign(state, resetRun(state));
       playClick();
     }

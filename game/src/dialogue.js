@@ -1,6 +1,6 @@
 // Mercusuar Senja — Pak Bahar's dialogue tree. He remembers everything:
 // first meeting, the knee, the page, the lamp. Repeat clicks get memory lines.
-const DIALOG_BOX = { x: 560, y: 452, w: 640, h: 188 };
+const DIALOG_BOX = { x: 560, y: 280, w: 640, h: 360 };
 function openBaharDialogue(state) {
   const f = state.flags;
   const m = state.memory;
@@ -32,12 +32,26 @@ function openBaharDialogue(state) {
   };
   m.greeted = true;
 }
-// Option buttons share one layout between dialogue.js and render.js.
+// Option buttons share one layout between dialogue.js and render.js:
+// they start after the wrapped speaker text, so nothing ever overlaps.
+let measureCtx = null;
+function dialogueTextLines(state) {
+  if (!state.dialogue) return [];
+  if (!state.dialogue._lines) {
+    if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+    measureCtx.font = '17px Georgia, serif';
+    state.dialogue._lines = wrapText(measureCtx, state.dialogue.text, DIALOG_BOX.w - 40);
+  }
+  return state.dialogue._lines;
+}
+function dialogueOptionsTop(state) {
+  return DIALOG_BOX.y + 56 + dialogueTextLines(state).length * 24 + 10;
+}
 function dialogueOptionAt(state, x, y) {
   if (!state.dialogue) return null;
   const opts = state.dialogue.options;
   const btnH = 34, gap = 8;
-  const startY = DIALOG_BOX.y + DIALOG_BOX.h - 12 - opts.length * (btnH + gap);
+  const startY = dialogueOptionsTop(state);
   for (let i = 0; i < opts.length; i++) {
     const by = startY + i * (btnH + gap);
     if (x >= DIALOG_BOX.x + 16 && x <= DIALOG_BOX.x + DIALOG_BOX.w - 16 && y >= by && y <= by + btnH) return opts[i];

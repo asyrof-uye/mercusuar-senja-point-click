@@ -22,9 +22,10 @@ function update(dt) {
     }
   }
   if (state.beam.on) {
-    state.beam.angle = -Math.PI / 2 + Math.sin((state.elapsed * Math.PI * 2) / CFG.beam.sweepSeconds) * 0.9;
-    // The beam catches the jetty when it points down-right.
-    state.beam.overJetty = state.beam.angle > -0.35 && state.beam.angle < 0.25;
+    // The beam sweeps the sea arc: from down-left across the horizon to the jetty.
+    state.beam.angle = 0.9 + Math.sin((state.elapsed * Math.PI * 2) / CFG.beam.sweepSeconds) * 1.1;
+    // The beam catches the jetty when it points down-right at it.
+    state.beam.overJetty = state.beam.angle > 0.9 && state.beam.angle < 1.4;
   } else {
     state.beam.overJetty = false;
   }
@@ -39,6 +40,7 @@ function applyShot() {
   state.phase = 'play';
   if (shot === 'dialogue') {
     state.flags.metBahar = true;
+    state.nara.x = 450; // stand beside Bahar, clear of the dialogue box
     openBaharDialogue(state);
   } else if (shot === 'beam') {
     state.flags.lensClean = true;
@@ -54,7 +56,8 @@ function applyShot() {
     state.flags.lampLit = true; state.flags.shipSaved = true;
     state.beam.on = true; state.beam.bright = true;
     state.phase = 'win';
-    state.log = ['Filled the oil can at the drum', 'Cleaned the great lens', 'Found the torn page under the jetty', 'Showed Bahar the torn page — he gave you the brass key', 'Opened the sea chest — found a new wick', 'Lit the lamp — the beam swept out and the ship turned away'];
+    state.elapsed = 200;
+    state.log = ['Filled the oil can at the drum', 'Cleaned the great lens', 'Found the torn page under the jetty', 'Showed Bahar the torn page — he gave you the brass key', 'Opened the sea chest — found a new wick', 'Fitted the new wick in the lamp', 'Poured oil into the lamp', 'Lit the lamp — the beam swept out and the ship turned away'];
   }
 }
 // Exposed for the verify script: real state, real renders, no shortcuts.

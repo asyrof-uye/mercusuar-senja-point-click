@@ -7,7 +7,7 @@ const CFG = {
   // The freighter KM Senja Abadi is the clock: it crosses the horizon in this many seconds.
   shipTimeSeconds: 270,
   ship: {
-    startX: 150, startY: 414, startScale: 0.45,
+    startX: 420, startY: 442, startScale: 0.45,
     endX: 965, endY: 448, endScale: 1.0,
   },
   beam: { sweepSeconds: 9, halfWidth: 0.14, length: 560 },
@@ -34,7 +34,7 @@ CFG.hotspots = {
   jetty: { x: 1052, y: 516, w: 200, h: 84, label: 'The jetty' },
   glint: { x: 1104, y: 528, w: 44, h: 40, label: 'Something glints...' },
 };
-CFG.nara = { startX: 640, startY: 560 };
+CFG.nara = { startX: 200, startY: 560 };
 CFG.bahar = { x: 360, y: 560 };
 // Seeded RNG so wave phases and star placement are repeatable between runs.
 function mulberry32(seed) {
